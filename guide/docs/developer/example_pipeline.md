@@ -98,11 +98,10 @@ from dasmixer.api.calculations.spectra.identification_processor import (
     process_identifications_batch,
 )
 
-offset = 0
 while True:
     batch = await project.get_identifications_with_spectra_batch(
         tool_id=tool.id,
-        offset=offset,
+        offset=0,
         limit=1000,
         only_missing=True,
     )
@@ -117,10 +116,13 @@ while True:
         target_ppm=50.0,
     )
     await project.put_identification_data_batch(results)
-    offset += len(batch)
 
 await project.save()
 ```
+
+Keep `offset=0` while looping with `only_missing=True`: processed rows drop out of the `intensity_coverage IS NULL` result set as soon as `put_identification_data_batch` writes their metrics (rows that fail get `intensity_coverage=0`, so they are never re-fetched either). Advancing the offset would silently skip unprocessed rows.
+
+Since v0.7.5 `put_identification_data_batch` also backs up the original precursor PPM into the new `source_ppm` column the first time a recalculation changes `ppm` — nothing to do in a fresh pipeline.
 
 ### 6. Select Preferred Identifications
 
@@ -146,7 +148,11 @@ if not candidates.empty:
     )
 ```
 
+Since v0.7.5 `get_idents_for_preferred` collapses multiple de novo matches of the same identification into a single row (the returned `eff_abs_ppm` / `eff_intensity_coverage` columns carry the effective value — de novo-corrected when a `correction='denovo'` match exists, raw otherwise) and accepts an optional `criterion` argument (`"ppm"` — lowest effective |PPM|, or `"intensity"` — highest effective intensity coverage; default `"ppm"`). Each metric filter uses OR logic: a row passes when either the raw identification value or a de novo-corrected match of it satisfies the threshold.
+
 ### 7. Map Peptides to Proteins (BLAST)
+
+Requires `npysearch` (install the `proteins` extra: `pip install 'dasmixer-core[proteins]'`); `map_proteins` raises `ImportError` if it is missing.
 
 ```python
 await map_proteins(
@@ -159,6 +165,8 @@ await map_proteins(
 )
 await project.save()
 ```
+
+Since v0.7.5 (protein match v2) `map_proteins` writes the resulting peptide matches into the project database itself (bulk inserts via `add_peptide_matches_batch_fast`) and saves after each tool — callers must **not** insert matches with `add_peptide_matches_batch` on their own. The BLAST runs execute in a child process; temporary FASTA/CSV files are created under `{tmp}/peptide_match/{project_stem}/{timestamp}/` and are kept after the run (the GUI cleans them up on application start; a core-only pipeline should do the same or delete them manually).
 
 ### 8. Compute Protein Identifications and LFQ
 
@@ -237,7 +245,7 @@ TOOL_MAP_SETTINGS = {
     "max_ptm": 5,
     "leucine_combinatorics": False,
     "denovo_correction": True,
-    "denovo_correction_ppm": 50000.0,
+    # valid keys: ppm, lcrr, quality, intensity_coverage (AND logic)
     "match_correction_criteria": ["intensity_coverage"],
     "save_aa_substitutions": False,
     "min_score": 0.0,
@@ -312,10 +320,9 @@ async def run_pipeline(
             await project.add_proteins_batch(batch_df)
 
         # Ion Coverage
-        offset = 0
         while True:
             batch = await project.get_identifications_with_spectra_batch(
-                tool_id=tool.id, offset=offset, limit=BATCH_SIZE, only_missing=True
+                tool_id=tool.id, offset=0, limit=BATCH_SIZE, only_missing=True
             )
             if not batch:
                 break
@@ -327,7 +334,6 @@ async def run_pipeline(
                 target_ppm=SEQFIXER_PARAMS["target_ppm"],
             )
             await project.put_identification_data_batch(results)
-            offset += len(batch)
         await project.save()
 
         # Preferred Selection
