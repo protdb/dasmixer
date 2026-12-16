@@ -3,6 +3,7 @@
 from abc import ABC, abstractmethod
 from collections.abc import AsyncIterator
 from dataclasses import asdict, dataclass
+from typing import Any
 
 import aiocsv
 import aiofiles
@@ -97,6 +98,8 @@ class TableImporter(IdentificationParser, ABC):
     ignore_errors: str = 'ignore'
     skiprows: int | None = None
     sheets: list[TableSheet] | None = None
+    csv_reader_kwargs: dict[str, Any] | None = None
+    xlsx_reader_kwargs: dict[str, Any] | None = None
 
     def get_sheet(
         self,
@@ -149,6 +152,8 @@ class TableImporter(IdentificationParser, ABC):
         suffix = self.file_path.suffix.lower()
         
         if suffix in ('.csv', '.txt', '.tsv'):
+            if self.csv_reader_kwargs is None:
+                self.csv_reader_kwargs = {}
             sheet = TableSheet()
             sheet.no = 0
             sheet.name = None
@@ -157,13 +162,16 @@ class TableImporter(IdentificationParser, ABC):
                 sep=self.separator,
                 encoding=self.encoding,
                 encoding_errors=self.ignore_errors,
-                skiprows=self.skiprows
+                skiprows=self.skiprows,
+                **self.csv_reader_kwargs
             )
             self.sheets = [sheet]
             
         elif suffix in ('.xls', '.xlsx', '.ods'):
             self.sheets = []
             with pd.ExcelFile(self.file_path) as workbook:
+                if self.xlsx_reader_kwargs is None:
+                    self.xlsx_reader_kwargs = {}
                 for no, sheet_name in enumerate(workbook.sheet_names):
                     sheet = TableSheet()
                     sheet.no = no
@@ -171,7 +179,8 @@ class TableImporter(IdentificationParser, ABC):
                     sheet.data = pd.read_excel(
                         workbook,
                         sheet_name=sheet_name,
-                        skiprows=self.skiprows
+                        skiprows=self.skiprows,
+                        **self.xlsx_reader_kwargs
                     )
                     self.sheets.append(sheet)
         else:

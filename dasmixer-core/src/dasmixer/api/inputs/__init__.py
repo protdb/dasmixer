@@ -87,6 +87,18 @@ def register_parsers():
     except ImportError as e:
         logger.exception(e)
 
+    try:
+        from .peptides.novor import NovorImporter
+        registry.add_identification_parser("Novor", NovorImporter)
+    except ImportError as e:
+        logger.exception(e)
+
+    try:
+        from .peptides.amanda import AmandaImporter
+        registry.add_identification_parser("Amanda", AmandaImporter)
+    except ImportError as e:
+        logger.exception(e)
+
 
 # Auto-register on import
 register_parsers()

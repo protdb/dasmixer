@@ -534,8 +534,8 @@ class ToolSettingsSection(BaseSection):
             if float(controls['max_ppm'].value) < 0:
                 return False, "Max PPM must be ≥ 0"
 
-            if not (0 <= float(controls['min_score'].value) <= 1):
-                return False, "Min Score must be in [0, 1]"
+            if float(controls['min_score'].value) < 0:
+                return False, "Min Score must be ≥ 0"
 
             if not (0 <= float(controls['min_ion_intensity_coverage'].value) <= 100):
                 return False, "Min Ion Coverage must be in [0, 100]"
@@ -550,8 +550,8 @@ class ToolSettingsSection(BaseSection):
             if max_len < min_len:
                 return False, "Max Peptide Length must be ≥ Min Peptide Length"
 
-            if int(controls['min_top_peaks'].value) < 0:
-                return False, "Min Top-10 Peaks Covered must be ≥ 0"
+            if 10 < int(controls['min_top_peaks'].value) < 0:
+                return False, "Min Top-10 Peaks Covered must be 0..10"
 
             if int(controls['min_ions_covered'].value) < 0:
                 return False, "Min Ions Covered must be ≥ 0"

@@ -3,7 +3,7 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$/dasmixer-cli">
       <sourceFolder url="file://$MODULE_DIR$/dasmixer-cli" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/dasmixer-cli/src" />
+      <sourceFolder url="file://$MODULE_DIR$/dasmixer-cli/src" isTestSource="false" />
     </content>
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module" module-name="dasmixer-core" exported="" />

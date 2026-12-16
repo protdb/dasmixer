@@ -3,8 +3,9 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$/dasmixer-core">
       <sourceFolder url="file://$MODULE_DIR$/dasmixer-core" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/dasmixer-core/src" />
+      <sourceFolder url="file://$MODULE_DIR$/dasmixer-core/src" isTestSource="false" />
     </content>
+    <orderEntry type="jdk" jdkName="Poetry (dasmixer)" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
