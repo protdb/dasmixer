@@ -66,6 +66,7 @@ class NovorImporter(SimpleTableImporter):
 
 
     def transform_df(self, df: pd.DataFrame) -> pd.DataFrame:
+        df = df.copy()
         df['sequence'] = self._make_proforma(df['sequence'])
         df['canonical_sequence'] = df['sequence'].apply(self._to_canonical)
         df['positional_scores'] = df['positional_scores'].apply(self._process_pos_score)
