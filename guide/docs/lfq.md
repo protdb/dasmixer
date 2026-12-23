@@ -9,6 +9,8 @@ peptide-level data (spectral counts or intensities) without requiring isotopic l
 LFQ results are calculated **per sample** and stored in the project. Both relative
 (normalized) and, optionally, absolute concentrations can be obtained.
 
+> **Note:** DASMixer uses the intensity values obtained from MGF file PEPMASS header and computes LFQ itself from these intensities, without importing LFQ values from identification tools. 
+
 ---
 
 ## Terminology

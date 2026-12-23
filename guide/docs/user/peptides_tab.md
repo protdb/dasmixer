@@ -71,28 +71,29 @@ Each tool card contains four parameter groups:
 
 The **Preferred settings** block defines the criteria an identification from this tool must satisfy to be considered reliable. Reasonable defaults are provided out of the box, and recommended ranges for *de novo* versus database search tools are summarized below:
 
-| Parameter | Description | Recommended<br>for *De Novo* | Recommended<br>for DB Search |
-|---|---|:---:|:---:|
-| **Max PPM** | Maximum allowed absolute precursor mass error (ppm) | `50` | `10` |
-| **Min score** | Minimum search engine confidence score¹ | `0.7` | `0.0` |
-| **Min ion coverage (%)** | Minimum spectrum intensity explained by matched fragments | `15–25` | `15–25` |
-| **Min peptide length** | Minimum length of the canonical amino acid sequence | `5–7` | `7` |
-| **Max peptide length** | Maximum length of the canonical amino acid sequence | `30` | `30–45`² |
-| **Min top-10 peaks covered** | Minimum number of the 10 most intense peaks matched | `1` | `1` |
-| **Min ions covered** | Minimum total number of matched fragment peaks | `5–7` | `7` |
-| **Min spectrum peaks** | Minimum total number of peaks required in the MS/MS spectrum | `10` | `7–10`³ |
-| **Quality threshold** | Minimum Bern et al. backbone cleavage [Quality](../concepts.md#quality) index | `0.15–0.25` | `0.15–0.25` |
-| **Min LCRR** | Minimum [Longest Consecutive Run Ratio](../concepts.md#longest-consecutive-run-ratio-lcrr) | `0.15–0.25` | `0.15–0.25` |
-| **Max unconfirmed PTMs** | Maximum number of PTMs not supported by fragment ions⁴ | `1–2` | `1` |
-| **Max FDR** | Maximum per-PSM FDR (if reported by the search engine) | `0.0` (ignored) | `0.01` |
-| **De novo correction** | Allow [De novo correction](../concepts.md#de-novo-correction) using FASTA alignments | `Yes` | `No` |
+| Parameter                    | Description                                                                                | Recommended<br>for *De Novo* | Recommended<br>for DB Search |
+|------------------------------|--------------------------------------------------------------------------------------------|:----------------------------:|:----------------------------:|
+| **Max PPM**                  | Maximum allowed absolute precursor mass error (ppm)                                        |             `50`             |             `10`             |
+| **Min score**                | Minimum search engine confidence score¹                                                    |            `0.7`             |            `0.0`             |
+| **Min ion coverage (%)**     | Minimum spectrum intensity explained by matched fragments                                  |           `15–25`            |           `10–25`²           |
+| **Min peptide length**       | Minimum length of the canonical amino acid sequence                                        |            `5–7`             |             `7`              |
+| **Max peptide length**       | Maximum length of the canonical amino acid sequence                                        |             `30`             |           `30–45`³           |
+| **Min top-10 peaks covered** | Minimum number of the 10 most intense peaks matched                                        |             `1`              |             `1`              |
+| **Min ions covered**         | Minimum total number of matched fragment peaks                                             |            `5–7`             |             `7`              |
+| **Min spectrum peaks**       | Minimum total number of peaks required in the MS/MS spectrum                               |             `10`             |           `7–10`⁴            |
+| **Quality threshold**        | Minimum Bern et al. backbone cleavage [Quality](../concepts.md#quality) index              |         `0.15–0.25`          |         `0.15–0.25`          |
+| **Min LCRR**                 | Minimum [Longest Consecutive Run Ratio](../concepts.md#longest-consecutive-run-ratio-lcrr) |         `0.15–0.25`          |         `0.15–0.25`          |
+| **Max unconfirmed PTMs**     | Maximum number of PTMs not supported by fragment ions⁵                                     |            `1–2`             |             `1`              |
+| **Max FDR**                  | Maximum per-PSM FDR (if reported by the search engine)                                     |       `0.0` (ignored)        |            `0.01`            |
+| **De novo correction**       | Allow [De novo correction](../concepts.md#de-novo-correction) using FASTA alignments       |            `Yes`             |             `No`             |
 
 **Notes:**
 
 1. DASMixer does not normalize vendor-specific scores. Most modern *de novo* engines report probabilities between `0.0` and `1.0`. For database search engines whose exports are already filtered by FDR, we recommend setting **Min score** to `0.0`.
-2. Higher maximum peptide lengths can be used for non-autoregressive *de novo* models (such as PowerNovo2 or Pi-PrimeNovo) that maintain accuracy on longer peptides.
-3. Lower minimum spectrum peak counts may be appropriate for heavily filtered or pseudo-DIA spectra.
-4. Allowing `1` unconfirmed PTM is a practical default; tighten this to `0` if precise PTM localization is the primary focus of your study.
+2. Lower minimum ion coverage is recommended for pseudo-DIA spectra or in other cases when the researcher suspects high abundance of isobaric/chimerical spectra.
+3. Higher maximum peptide lengths can be used for non-autoregressive *de novo* models (such as PowerNovo2 or Pi-PrimeNovo) that maintain accuracy on longer peptides.
+4. Lower minimum spectrum peak counts may be appropriate for heavily filtered or pseudo-DIA spectra.
+5. Allowing `1` unconfirmed PTM is a practical default; tighten this to `0` if precise PTM localization is the primary focus of your study.
 
 ### PTM Settings
 
