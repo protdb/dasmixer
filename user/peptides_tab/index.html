@@ -1741,7 +1741,7 @@
 <td><strong>Min ion coverage (%)</strong></td>
 <td>Minimum spectrum intensity explained by matched fragments</td>
 <td style="text-align: center;"><code>15–25</code></td>
-<td style="text-align: center;"><code>15–25</code></td>
+<td style="text-align: center;"><code>10–25</code>²</td>
 </tr>
 <tr>
 <td><strong>Min peptide length</strong></td>
@@ -1753,7 +1753,7 @@
 <td><strong>Max peptide length</strong></td>
 <td>Maximum length of the canonical amino acid sequence</td>
 <td style="text-align: center;"><code>30</code></td>
-<td style="text-align: center;"><code>30–45</code>²</td>
+<td style="text-align: center;"><code>30–45</code>³</td>
 </tr>
 <tr>
 <td><strong>Min top-10 peaks covered</strong></td>
@@ -1771,7 +1771,7 @@
 <td><strong>Min spectrum peaks</strong></td>
 <td>Minimum total number of peaks required in the MS/MS spectrum</td>
 <td style="text-align: center;"><code>10</code></td>
-<td style="text-align: center;"><code>7–10</code>³</td>
+<td style="text-align: center;"><code>7–10</code>⁴</td>
 </tr>
 <tr>
 <td><strong>Quality threshold</strong></td>
@@ -1787,7 +1787,7 @@
 </tr>
 <tr>
 <td><strong>Max unconfirmed PTMs</strong></td>
-<td>Maximum number of PTMs not supported by fragment ions⁴</td>
+<td>Maximum number of PTMs not supported by fragment ions⁵</td>
 <td style="text-align: center;"><code>1–2</code></td>
 <td style="text-align: center;"><code>1</code></td>
 </tr>
@@ -1808,6 +1808,7 @@
 <p><strong>Notes:</strong></p>
 <ol>
 <li>DASMixer does not normalize vendor-specific scores. Most modern <em>de novo</em> engines report probabilities between <code>0.0</code> and <code>1.0</code>. For database search engines whose exports are already filtered by FDR, we recommend setting <strong>Min score</strong> to <code>0.0</code>.</li>
+<li>Lower minimum ion coverage is recommended for pseudo-DIA spectra or in other cases when the researcher suspects high abundance of isobaric/chimerical spectra.</li>
 <li>Higher maximum peptide lengths can be used for non-autoregressive <em>de novo</em> models (such as PowerNovo2 or Pi-PrimeNovo) that maintain accuracy on longer peptides.</li>
 <li>Lower minimum spectrum peak counts may be appropriate for heavily filtered or pseudo-DIA spectra.</li>
 <li>Allowing <code>1</code> unconfirmed PTM is a practical default; tighten this to <code>0</code> if precise PTM localization is the primary focus of your study.</li>
