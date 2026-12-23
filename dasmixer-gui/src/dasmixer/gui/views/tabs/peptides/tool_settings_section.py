@@ -190,7 +190,7 @@ class ToolSettingsSection(BaseSection):
             ),
             'max_unconfirmed_ptms': ft.TextField(
                 label="Max Unconfirmed PTMs",
-                value=str(settings.get('max_unconfirmed_ptms', 0)),
+                value=str(settings.get('max_unconfirmed_ptms', 1)),
                 width=170,
                 keyboard_type=ft.KeyboardType.NUMBER,
             ),
