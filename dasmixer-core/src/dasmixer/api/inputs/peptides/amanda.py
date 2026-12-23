@@ -39,7 +39,7 @@ class AmandaImporter(SimpleTableImporter):
     def transform_df(self, df: pd.DataFrame) -> pd.DataFrame:
         df['good_row'] = df.apply(lambda row: row['Rank'] == 1 and '_REVERSED' not in row['Protein Accessions'], axis=1)
         df = df[df['good_row']]
-        df['Amanda Score'] = df['Amanda Score'].apply(lambda x: float(x.replace(',', '.')))
+        df['Amanda Score'] = df['Amanda Score'].apply(lambda x: x if isinstance(x, float) else float(x.replace(',', '.')))
         df['Sequence'] = df['Sequence'].apply(lambda x: x.upper())
         df['sequence'] = df.apply(lambda row: self.get_modified_sequence(row), axis=1)
         return df
