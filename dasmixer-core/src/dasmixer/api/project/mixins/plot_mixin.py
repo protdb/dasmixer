@@ -145,6 +145,9 @@ class PlotMixin:
             m.matched_coverage_percent,
             m.protein_id,
             m.identity,
+            m.correction,
+            m.lcrr as matched_lcrr,
+            m.quality as matched_quality,
             p.gene
             from identification i
             left join peptide_match m on i.id == m.identification_id
@@ -192,7 +195,7 @@ class PlotMixin:
                     'gene': None,
                     'is_preferred': row['is_preferred'],
                     'ppm': row['ppm'],
-                    'score': row['score'],
+                    'score': round(row['score'], 2) if row['score'] is not None else None,
                     'intensity_coverage': row['intensity_coverage'],
                     'quality': row['quality'],
                     'lcrr': row['lcrr'],
@@ -202,21 +205,27 @@ class PlotMixin:
                 tool_seqs.add(tool_seq)
             if get_matched and row.get('protein_id', None) is not None and row['matched_sequence_modified'] != row['sequence']:
                 tool_seq_protein = f'{row["tool"]}:{row["matched_sequence_modified"]}'
-                if tool_seq_protein not in tool_seqs:
+                if tool_seq_protein not in tool_seqs and row['identity'] < 1.0:
                     tool_seqs.add(tool_seq_protein)
                     plots.append({
-                        'tool': row['tool'],
+                        'tool': f"{row['tool']} (match)",
                         'sequence': row['matched_sequence_modified'],
                         'protein_id': row['protein_id'],
                         'gene': row['gene'],
                         'is_preferred': row['is_preferred'],
-                        'ppm': row['matched_ppm'],
-                        'score': row['score'],
-                        'intensity_coverage': row['matched_coverage_percent'],
-                        # Quality/LCRR are not (re)calculated for matched
-                        # sequences on a partial protein match.
-                        'quality': None,
-                        'lcrr': None,
+                        'ppm': row['matched_ppm'] if row['matched_ppm'] is not None else row['ppm'],
+                        'score': None,
+                        'intensity_coverage': (
+                            row['matched_coverage_percent'] if row['matched_coverage_percent'] is not None else row['coverage_percent']
+                        ),
+                        # Quality/LCRR are recalculated only for de novo-corrected
+                        # matches; for exact (I/L) matches fall back to identification.
+                        'quality': (
+                            row['matched_quality'] if row['matched_quality'] is not None else row['quality']
+                        ),
+                        'lcrr': (
+                            row['matched_lcrr'] if row['matched_lcrr'] is not None else row['lcrr']
+                        ),
                         'matched': True,
                         'identity': row['identity']
                     })
