@@ -7,25 +7,25 @@ The diagram below shows the feature planned with estimation of release version a
 config:
   theme: 'forest'
 ---
+
 timeline TD
 title DASMixer roadmap
-section Q4 2026
-    0.7.5 : De novo correction/AA substitution refinement
-          : extended FC/p-val report for multiple LFQ
-    0.7.6 : peptidoform statistics
-          : SQLite project console
-section Q1 2027
-    0.7.7 : Flet update
+section Q1-Q2 2027
+    0.7.6 : Flet update
           : autotesting, CI/CD overhaul
-    0.7.8 : CLI overhaul, interactive modes
-    0.7.9 : Mzid/MzML import, mzid export
+          : Mzid and MzML import and export
+    0.7.7 : extended FC/p-val report for multiple LFQ
+          : peptidoform statistics
+          : Project templates, default settings for tools
+    0.7.8 : SQLite project console
+          : CLI overhaul, interactive modes
+          : Automatic .fasta download and import
     0.8.0 : UI overhaul, pipeline management
           : Shipment as MacOS and Linux bundles
-section Q2 2027
-    0.8.1 : Automatic .fasta download and import
-          : Project templates, default settings for tools
-    0.8.2 : Separate format and sequence parsers
+          : processing plugins support
+section Q3-Q4 2027
     0.9.0 : Localization and internalization support
-section Q3-Q4 2028
-    1.0.0 : Final optimization and polishing
+          : Separate format and sequence parsers
+          
+    1.0.0 : Optimization and polishing
 ```
