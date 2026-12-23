@@ -145,7 +145,7 @@ class LoadFastaDialog:
             self.page.update()
 
             total = 0
-            async for batch in parser.parse_batch(batch_size=500):
+            async for batch in parser.parse_batch(batch_size=5000):
                 await self.project.add_proteins_batch(batch)
                 total += len(batch)
                 progress_status.value = f"Loaded {total:,} proteins..."

@@ -29,7 +29,7 @@ class FastaSection(BaseSection):
         # Protein mapping settings
         self.blast_max_accepts_field = ft.TextField(
             label="BLAST Max Accepts",
-            value="5",
+            value="20",
             width=150,
             keyboard_type=ft.KeyboardType.NUMBER,
         )
@@ -102,8 +102,8 @@ class FastaSection(BaseSection):
     async def load_blast_settings(self):
         """Load BLAST settings from project."""
         try:
-            max_accepts = await self.project.get_setting('max_blast_accept', '16')
-            max_rejects = await self.project.get_setting('max_blast_reject', '5')
+            max_accepts = await self.project.get_setting('max_blast_accept', '20')
+            max_rejects = await self.project.get_setting('max_blast_reject', '16')
             self.blast_max_accepts_field.value = max_accepts
             self.blast_max_rejects_field.value = max_rejects
         except Exception as ex:
