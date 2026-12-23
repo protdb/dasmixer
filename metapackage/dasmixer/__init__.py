@@ -1,2 +1,2 @@
 """DASMixer — umbrella metapackage."""
-__version__ = "0.7.6rc1"
+__version__ = "0.7.6rc2"
