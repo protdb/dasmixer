@@ -1,6 +1,6 @@
 [project]
 name = "dasmixer-core"
-version = "0.7.5a3"
+version = "0.7.6rc1"
 description = "DASMixer core library — project API, calculations, and data import"
 authors = [
     {name = "gluck", email = "glucksistemi@gmail.com"}
@@ -58,6 +58,7 @@ packages = [
     {include = "dasmixer/api", from = "src"},
     {include = "dasmixer/utils", from = "src"},
     {include = "dasmixer/versions.py", from = "src"},
+    {include = "dasmixer/reports", from = "src"}
 ]
 
 [tool.poetry.dependencies]
