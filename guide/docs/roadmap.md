@@ -11,13 +11,13 @@ config:
 timeline TD
 title DASMixer roadmap
 section Q1-Q2 2027
-    0.7.6 : Flet update
+    0.7.7 : Flet update
           : autotesting, CI/CD overhaul
           : Mzid and MzML import and export
-    0.7.7 : extended FC/p-val report for multiple LFQ
+    0.7.8 : extended FC/p-val report for multiple LFQ
           : peptidoform statistics
           : Project templates, default settings for tools
-    0.7.8 : SQLite project console
+    0.7.9 : SQLite project console
           : CLI overhaul, interactive modes
           : Automatic .fasta download and import
     0.8.0 : UI overhaul, pipeline management
