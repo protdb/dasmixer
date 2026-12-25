@@ -61,7 +61,6 @@ class NovorImporter(SimpleTableImporter):
 
     @staticmethod
     def _to_canonical(proforma: str) -> str:
-        print(proforma)
         return ''.join([x[0] for x in parse(proforma)[0]])
 
 

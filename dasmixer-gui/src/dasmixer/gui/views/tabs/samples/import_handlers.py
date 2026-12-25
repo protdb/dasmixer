@@ -307,7 +307,7 @@ class ImportHandlers:
                 batch_count = 0
                 file_ident_count = 0
                 async for batch in parser.parse_batch(batch_size=batch_size):
-                    logger.warn(batch)
+
                     batch = pd.merge(
                         batch,
                         pd.json_normalize(spectra_mapping),
@@ -317,8 +317,6 @@ class ImportHandlers:
                     # Add tool_id, ident_file_id
                     batch['tool_id'] = tool.id
                     batch['ident_file_id'] = ident_file_id
-                    logger.debug(batch)
-                    logger.debug(batch.columns)
 
                     if len(batch) > 0:
                         await self.project.add_identifications_batch(batch)

@@ -54,7 +54,6 @@ async def calculate_lfq(
     # Get protein identifications for this sample
     idents = await project.get_protein_identifications(sample_id=sample_id)
     logger.debug('collected idents...')
-    logger.debug(idents)
     if len(idents) == 0:
         cols = ['protein_identification_id', 'algorithm', 'rel_value']
         if abs_enabled:
@@ -177,9 +176,6 @@ async def calculate_lfq(
         right_on='protein_id',
         how='inner',
     )
-    logger.debug(all_res)
-    logger.debug('ALL_RES:')
-    logger.debug(all_res.columns)
 
     # Pivot results to long format
     final = []

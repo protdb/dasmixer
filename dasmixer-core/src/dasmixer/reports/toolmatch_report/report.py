@@ -110,7 +110,6 @@ class ToolMatchReport(BaseReport):
         def agg_proteins_list(s: pd.Series) -> str:
             return ', '.join(s.tolist())
         proteins_for_id = data.groupby(['identification_id'])['protein_id'].agg(agg_proteins_list).reset_index(name='proteins')
-        logger.debug(proteins_for_id)
         all_peptides = pd.merge(all_peptides, proteins_for_id, on='identification_id', how='outer')
         t1_df = all_peptides.query('tool==@tool1').copy()
         t2_df = all_peptides.query('tool==@tool2').copy()
@@ -147,7 +146,6 @@ class ToolMatchReport(BaseReport):
         )
 
         anls = merged[['seq', 'tool']].drop_duplicates()
-        logger.debug(anls)
         peptide_win = anls['tool'].value_counts().reset_index(name='cnt')
         return merged, peptide_win
 

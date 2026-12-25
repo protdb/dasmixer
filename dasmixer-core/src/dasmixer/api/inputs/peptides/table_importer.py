@@ -224,7 +224,6 @@ class SimpleTableImporter(TableImporter):
         rename_cols = self.renames.mapping
         logger.debug(f'rename cols: {rename_cols}')
         result = df.rename(columns=rename_cols)
-        logger.debug(result)
         
         # Validate that at least one mapping column exists
         if not ({"scans", "seq_no", "title"} & set(result.columns)):

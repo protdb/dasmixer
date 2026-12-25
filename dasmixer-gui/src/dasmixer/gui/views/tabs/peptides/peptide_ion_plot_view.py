@@ -97,8 +97,6 @@ class PeptideIonPlotView(BasePlotView):
             header_fields=header_fields,
         )
 
-        logger.debug(f"plot_data: {plot_data}")
-
         params = self.ion_settings_section.get_ion_match_parameters()
 
         sequences = plot_data['sequences']

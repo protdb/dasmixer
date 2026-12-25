@@ -111,7 +111,6 @@ class PeptideShakerImporter(TableImporter):
 
         for _, row in df.iterrows():
             pf = deepcopy(seqs.get(row['Sequence'], []))
-            logger.debug("pf=%s", pf)
             if len(pf) == 0:
                 proformas.append(None)
             elif len(pf) == 1:
@@ -122,7 +121,7 @@ class PeptideShakerImporter(TableImporter):
         df['proforma'] = proformas
         bad_pfs = df.query("proforma != proforma")
         if len(bad_pfs) > 0:
-            logger.warning(f"reqorlds with bat proforma: {len(bad_pfs)}")
+            logger.warning(f"records with bad proforma: {len(bad_pfs)}")
             logger.debug("bad_pfs:\n%s", bad_pfs.to_markdown(index=False))
         return df.query("proforma == proforma").copy()
 
@@ -132,18 +131,12 @@ class PeptideShakerImporter(TableImporter):
     ) -> AsyncIterator[pd.DataFrame]:
         result = await self.get_merged_data()
         rename_cols = renames.mapping
-        logger.debug("rename_cols=%s", rename_cols)
-        logger.debug("result.columns=%s", result.columns)
-        logger.debug("result head:\n%s", result.head(10).to_markdown(index=False))
         for col in rename_cols:
             if col not in result.columns:
                 result[col] = None
         result.rename(columns=rename_cols, inplace=True)
-        logger.debug("result.columns after rename=%s", result.columns)
-        logger.debug("rename_cols present=%s", [col for col in rename_cols if col in result.columns])
         sheet_df = result[[col for col in rename_cols.values() if col in result.columns]]
         cursor = 0
-        logger.debug("sheet_df head:\n%s", sheet_df.head(10).to_markdown(index=False))
         while cursor < len(sheet_df):
             batch = sheet_df[cursor:cursor + batch_size]
             yield batch
